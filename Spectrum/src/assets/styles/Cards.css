@@ -1,0 +1,82 @@
+/* Container de todos os cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 1.2rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  position: relative;
+  background: #111;
+ border: 1px solid rgba(255, 255, 255, 0.859);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.507));
+  pointer-events: none;
+}
+
+.card img {
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(70%);
+  transition: filter 0.25s ease;
+}
+
+.card-title {
+  
+  width: 100%;
+  position: absolute;
+  text-align: center;
+  bottom: 0.8rem;
+  
+
+  color: #ffffff;
+  font-size:.9em;
+  font-weight: 600;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+h2 {
+  color: #fff;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  .card:hover img {
+    filter: brightness(110%);
+  }
+}
+
+@media (max-width: 480px) {
+  .cards {
+    gap: 0.9rem;
+  }
+  .card-title {
+    font-size: 0.85rem;
+  }
+}

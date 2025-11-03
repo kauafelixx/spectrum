@@ -1,0 +1,24 @@
+/*Alerta de desconto*/
+
+.alert {
+  top: 0;
+  left: 0;
+  width: 100vw;
+  z-index: 1000;
+  position: fixed;
+ height: 50px;
+  background: #ab0202;
+  color: #fff;
+  padding:12px 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+font-size: .9em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.alert.hidden {
+  transform: translateY(-100%);
+}
